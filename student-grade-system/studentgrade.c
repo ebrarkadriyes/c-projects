@@ -52,7 +52,7 @@ int main(){
         scanf("%d", &secim);
         switch (secim)
         {
-        case 1:
+        case 1: {
             printf("Please enter the ID of the student you want to add: ");
             scanf("%d", &s[number].id);
             getchar();
@@ -73,13 +73,13 @@ int main(){
 
             printf("Calculating done. Midterm: %c, Final: %c, General: %c\n", s[number].letter_grade[0], s[number].letter_grade[1], s[number].letter_grade[2]);
             number += 1;
-            break;
-        case 2:
+            break; }
+        case 2: {
             for(int i = 0; i < number; i++){
                 printf("Name: %s, ID: %d, Letter Grades: %c | %c | %c\n", s[i].name, s[i].id, s[i].letter_grade[0], s[i].letter_grade[1], s[i].letter_grade[2]);
             }
-            break;
-        case 3:
+            break; }
+        case 3: {
             //class avarage
             float total = 0;
             for(int i = 0; i < number; i++){
@@ -99,8 +99,8 @@ int main(){
                 }
             }
             printf("Count of passes: %d | Count of fails: %d\n", pass,fail);
-            break;
-        case 4:
+            break; }
+        case 4: {
             if (number == 0) {
                 printf("No students registered yet.\n");
                 break;
@@ -114,13 +114,13 @@ int main(){
                 }
             }
             printf("Best student is %s with an average of %.2f.\n", best.name, best.avrg);
-            break;
-        case 5:
+            break; }
+        case 5: {
             x = 0;
-            break;  
-        default:
+            break; }
+        default: {
             printf("Please enter according to the options.\n");
-            break;
+            break; }
         }
     }
 
