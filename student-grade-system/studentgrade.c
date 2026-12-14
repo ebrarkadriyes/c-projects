@@ -33,8 +33,7 @@ void letterGrades(float Grade, int number, StudentGrades *student){
         }
 }
 float avg(float midterm, float final){
-    float avg = (midterm+final)/2;
-    return avg;
+    return (midterm+final)/2;
 }
 
 int main(){
@@ -76,7 +75,6 @@ int main(){
             number += 1;
             break;
         case 2:
-            int y = number;
             for(int i = 0; i < number; i++){
                 printf("Name: %s, ID: %d, Letter Grades: %c | %c | %c\n", s[i].name, s[i].id, s[i].letter_grade[0], s[i].letter_grade[1], s[i].letter_grade[2]);
             }
@@ -88,7 +86,7 @@ int main(){
                 total += avg(s[i].final_grade, s[i].midterm_grade);
             }
             total = total/number;
-            printf("Class avarage is %.2f.\n", total);
+            printf("Class average is %.2f.\n", total);
             // pass-fail count
             int pass=0;
             int fail=0;
@@ -126,5 +124,5 @@ int main(){
         }
     }
 
-    return 5;
+    return 0;
 }
