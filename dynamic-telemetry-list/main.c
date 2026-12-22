@@ -21,6 +21,10 @@ int loadFromFile(const char *filename, ReadingList *list);
 int removeReading(ReadingList *list, int id);
 void freeList(ReadingList *list);
 
+int readInt(const char *prompt, int *out);
+int readFloat(const char *prompt, float *out);
+void printAll(const ReadingList *list);
+
 
 int main(){
     ReadingList list;
@@ -173,4 +177,37 @@ void freeList(ReadingList *list){
     list->data = NULL;
     list->capacity = 0;
     list->size = 0;
+}
+
+int readInt(const char *prompt, int *out){
+    char buf[64];
+    printf("%s", prompt);
+    if(fgets(buf, sizeof(buf), stdin) == NULL){
+        return -1; //no input error code
+    }
+    if(sscanf(buf, "%d", out) != 1){
+        return -2; //no number entered error code
+    }
+    return 1;
+}
+int readFloat(const char *prompt, float *out){
+    char buf[64];
+    printf("%s", prompt);
+    if(fgets(buf, sizeof(buf), stdin) == NULL){
+        return -1; //no input error code
+    }
+    if(sscanf(buf, "%f", out) != 1){
+        return -2; //no number entered error code
+    }
+    return 1;
+}
+void printAll(const ReadingList *list){
+    if(list->size==0){
+        printf("List is empty.\n");
+    }
+    else{
+        for(int i = 0; i < list->size ; i++){
+            printf("ID: %d | Temperature: %.1f\n", list->data[i].id, list->data[i].temperature);
+        }
+    }
 }
