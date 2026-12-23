@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 typedef struct {
     int id;
@@ -28,35 +29,108 @@ void printAll(const ReadingList *list);
 
 int main(){
     ReadingList list;
-    int control;
-    control = initList(&list);
-    if(control == -1){
-        printf("initList ERROR.");
+    if(initList(&list) == -1){
+        printf("initList ERROR.\n");
         return 1;
     }
-    control = loadFromFile("data.txt", &list);
-    if(control == -1){
-        printf("loadFromFile ERROR.");
-        freeList(&list);
-        return 1;
-    }
-    control = addReading(&list, 6, 30.0f);
-    if(control == -1){
-        printf("addReading ERROR.");
-        freeList(&list);
-        return 1;
-    }
-    float min = findMin(&list);
-    float max = findMax(&list);
-    float avg = findAverage(&list);
-    printf("Min: %.2f | Max: %.2f | Average: %.2f\n", min, max, avg);
-    printAnomalies(&list, 60);
-    control = removeReading(&list, 4);
-    if(control == -1){
-        freeList(&list);
-        return 1;
-    }
-    freeList(&list);
+    int choice = -1;
+    char fileName[256];
+    int id;
+    float temperature;
+    float min;
+    float max;
+    float avg;
+    float threshold;
+
+    do{
+        printf("\n1. Load readings from file\n");
+        printf("2. Add reading\n");
+        printf("3. Remove reading by ID\n");
+        printf("4. Show statistics (min / max / average)\n");
+        printf("5. Show anomalies\n");
+        printf("6. Show all readings\n");
+        printf("0. Exit\n");
+
+        int r = readInt("Choice: ", &choice);
+        if(r == -1){
+            break;                       
+        }
+        if(r == -2){
+            printf("Invalid input.\n");
+            choice = -1;
+            continue;
+        }
+        
+        switch(choice){
+            case 1: {
+                printf("Please enter the name of the file you want to load: ");
+                if(fgets(fileName, sizeof(fileName), stdin)==NULL){
+                    printf("File name not entered.");
+                    break;
+                }
+                fileName[strcspn(fileName, "\n")] = '\0';
+                if(!loadFromFile(fileName, &list)){
+                    printf("loadFromFile ERROR.");
+                    break;
+                }
+                break;
+            }
+            case 2: {
+                printf("Please enter the ID and temperature of the reading. ");
+                if(readInt("ID: ", &id) !=1 || readFloat("Temp: ", &temperature) !=1){
+                    printf("Invalid input.");
+                    break;
+                }
+                else{
+                    if(addReading(&list, id, temperature)==-1){
+                        printf("addReading ERROR.");
+                        break;
+                    }
+                    printf("Reading added.");
+                    break;
+                }
+            }
+            case 3: {
+                printf("Please enter the ID you want to remove: ");
+                if(readInt("ID: ", &id) ==1){
+                    if(removeReading(&list, id)==-1){
+                        break;
+                    }
+                    printf("ID %d successfully removed.\n", id);
+                    break;
+                }
+                else{
+                    printf("ID not valid.\n");
+                    break;
+                }
+            }
+            case 4: {
+                min = findMin(&list);
+                max = findMax(&list);
+                avg = findAverage(&list);
+                printf("Min: %.2f | Max: %.2f | Average: %.2f\n", min, max, avg);
+                break;
+            }
+            case 5: {
+                if(readFloat("Please enter a threshold: ", &threshold) == 1){
+                    printAnomalies(&list, threshold);
+                    break;
+                }
+                else{
+                    printf("Threshold not valid.");
+                    break;
+                }
+            }
+            case 6: {
+                printAll(&list);
+                break;
+            }
+            case 0: {
+                freeList(&list);
+                break;
+            }
+        }
+    } while(choice != 0);
     return 0;
 }
 
@@ -162,14 +236,14 @@ int removeReading(ReadingList *list, int id){
         }
     }
     if(index < 0){
-        printf("ID not found.");
-        return -1;
+        printf("ID not found.\n");
+        return 1;
     }
     for(int i = index; i < list->size-1; i++){
         list->data[i] = list->data[i+1];
     }
     list->size --;
-    printf("After removing ID %d: Size: %d | Max: %.2f", id, list->size, findMax(list));
+    printf("After removing ID %d: Size: %d | Max: %.2f\n", id, list->size, findMax(list));
     return 0;
 }
 void freeList(ReadingList *list){
