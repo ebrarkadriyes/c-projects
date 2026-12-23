@@ -1,8 +1,8 @@
 # Dynamic Telemetry List
 
-Sıcaklık ölçümlerini dosyadan okuyup `malloc`/`realloc` ile büyüyen bir listede tutan C programı. Min, max, ortalamayı bulur, 60°C üstündeki değerleri işaretler, kayıt silebilir. 
+Sıcaklık ölçümlerini `malloc`/`realloc` ile büyüyen bir listede tutan, menülü bir C konsol uygulaması. Önceki projedeki sabit diziyi dinamik belleğe çevirmek için yazdım.
 
-Önceki projedeki sabit diziyi dinamik belleğe çevirmek için yazdım.
+Menüden dosyadan ölçüm yükleyebilir, elle ölçüm ekleyip silebilir, min/max/ortalamayı görebilir ve istediğin eşiğin üstündeki değerleri listeleyebilirsin. Girdiler `fgets` + `sscanf` ile kontrol edildiği için yanlış yazınca program takılmaz.
 
 `data.txt` formatı (her satır `id sıcaklık`):
 
@@ -12,11 +12,4 @@ Sıcaklık ölçümlerini dosyadan okuyup `malloc`/`realloc` ile büyüyen bir l
 .
 .
 .
-```
-
-Çalıştırmak için:
-
-```
-gcc main.c -o telemetry
-./telemetry
 ```
