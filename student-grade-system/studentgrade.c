@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 
+#define MAX_STUDENT 30
+
 typedef struct {
     int id;
     char name[30];
@@ -39,7 +41,7 @@ float avg(float midterm, float final){
 int main(){
     int x = 1;
     printf("Welcome to Student Grades Management System!\n");
-    StudentGrades s[30];
+    StudentGrades s[MAX_STUDENT];
     int number = 0;
     while (x){
         printf("Please press the number according to what you want to do.\n");
@@ -53,6 +55,8 @@ int main(){
         switch (secim)
         {
         case 1: {
+            if(number>=MAX_STUDENT){printf("Class is full.\n"); break;}
+
             printf("Please enter the ID of the student you want to add: ");
             scanf("%d", &s[number].id);
             getchar();
@@ -75,12 +79,14 @@ int main(){
             number += 1;
             break; }
         case 2: {
+            if(number==0){printf("No students registered yet.\n"); break;}
             for(int i = 0; i < number; i++){
                 printf("Name: %s, ID: %d, Letter Grades: %c | %c | %c\n", s[i].name, s[i].id, s[i].letter_grade[0], s[i].letter_grade[1], s[i].letter_grade[2]);
             }
             break; }
         case 3: {
-            //class avarage
+            if(number==0){printf("No students registered yet.\n"); break;}
+            //class average
             float total = 0;
             for(int i = 0; i < number; i++){
                 total += avg(s[i].final_grade, s[i].midterm_grade);
